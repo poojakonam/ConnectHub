@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ConnectHub - Social Media Platform</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <h1>ConnectHub</h1>
+        <nav id="mainNav" class="hidden">
+            <button onclick="showSection('homeSection')">Home</button>
+            <button onclick="showSection('profileSection')">Profile</button>
+            <button onclick="showSection('searchSection')">Search Users</button>
+            <button onclick="showSection('followersSection')">Followers</button>
+            <button onclick="showSection('followingSection')">Following</button>
+            <button id="logoutBtn">Logout</button>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <!-- AUTH SECTION -->
+        <section id="authSection" class="auth-container">
+
+            <div class="auth-card">
+                <h2>Create Account</h2>
+
+                <form id="registerForm">
+                    <input type="text" id="registerName" placeholder="Enter your name" required>
+
+                    <input type="email" id="registerEmail" placeholder="Enter your email" required>
+
+                    <input type="password" id="registerPassword" placeholder="Create password" required>
+
+                    <button type="submit">Register</button>
+                </form>
+            </div>
+
+            <div class="auth-card">
+                <h2>Login</h2>
+
+                <form id="loginForm">
+                    <input type="email" id="loginEmail" placeholder="Enter your email" required>
+
+                    <input type="password" id="loginPassword" placeholder="Enter password" required>
+
+                    <button type="submit">Login</button>
+                </form>
+            </div>
+
+        </section>
+
+        <!-- HOME SECTION -->
+        <section id="homeSection" class="hidden">
+
+            <h2>Welcome to ConnectHub</h2>
+
+            <div class="post-create">
+                <h3>Create a Post</h3>
+
+                <form id="postForm">
+                    <textarea id="postContent" placeholder="What's on your mind?" required></textarea>
+
+                    <input type="url" id="postImage" placeholder="Enter image URL (optional)">
+
+                    <button type="submit">Publish Post</button>
+                </form>
+            </div>
+
+            <h2>Latest Posts</h2>
+            <div id="postsContainer"></div>
+
+        </section>
+
+        <!-- PROFILE SECTION -->
+        <section id="profileSection" class="hidden">
+
+            <div class="profile-card">
+                <img id="profilePicture" src="https://placehold.co/120x120?text=Profile" alt="Profile Picture">
+
+                <h2 id="profileName">User Name</h2>
+                <p id="profileEmail"></p>
+                <p id="profileBio">No bio added</p>
+
+                <div class="profile-stats">
+                    <div>
+                        <strong id="followersCount">0</strong>
+                        <p>Followers</p>
+                    </div>
+
+                    <div>
+                        <strong id="followingCount">0</strong>
+                        <p>Following</p>
+                    </div>
+                </div>
+
+                <button id="editProfileBtn">Edit Profile</button>
+            </div>
+
+            <div id="editProfileForm" class="auth-card hidden">
+                <h3>Edit Profile</h3>
+
+                <input type="text" id="editName" placeholder="Your name">
+
+                <textarea id="editBio" placeholder="Write your bio"></textarea>
+
+                <input type="url" id="editPicture" placeholder="Profile picture URL">
+
+                <button id="saveProfileBtn">Save Changes</button>
+                <button id="cancelEditBtn" type="button">Cancel</button>
+            </div>
+
+            <h2>My Posts</h2>
+            <div id="myPostsContainer"></div>
+
+        </section>
+
+        <!-- SEARCH USERS SECTION -->
+        <section id="searchSection" class="hidden">
+
+            <h2>Find People</h2>
+
+            <form id="searchForm">
+                <input type="text" id="userSearchInput" placeholder="Search users by name">
+
+                <button type="submit">Search</button>
+            </form>
+
+            <div id="searchResults"></div>
+
+        </section>
+
+        <!-- FOLLOWERS SECTION -->
+        <section id="followersSection" class="hidden">
+
+            <h2>My Followers</h2>
+            <div id="followersList"></div>
+
+        </section>
+
+        <!-- FOLLOWING SECTION -->
+        <section id="followingSection" class="hidden">
+
+            <h2>People I Follow</h2>
+            <div id="followingList"></div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 ConnectHub | Social Media Platform</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
